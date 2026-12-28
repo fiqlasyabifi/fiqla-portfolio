@@ -1,0 +1,45 @@
+/* Gaya neo-brutalism: garis tebal, bayangan solid, blok warna */
+:root { --cyan: #67d7ee; --hard: 5px 5px 0 var(--ink); --edge: 2px solid var(--ink); }
+
+/* Navbar kotak kuning melayang */
+.site-header { padding: 14px 4% 0; background: transparent; backdrop-filter: none; }
+.nav-shell { padding: 0 18px; background: var(--yellow); border: 3px solid var(--ink); box-shadow: var(--hard); }
+.nav-link { color: var(--ink); }
+.nav-pill { background: var(--cyan); border: var(--edge); rotate: 0deg; }
+.nav-contact { background: var(--cyan); border: var(--edge); box-shadow: 3px 3px 0 var(--ink); }
+.mobile-nav { background: var(--paper); border: var(--edge); margin-top: 8px; padding-inline: 14px; }
+
+/* Judul section jadi label kotak */
+.section-heading h2 { display: inline-block; padding: 8px 18px 10px; background: var(--yellow); border: 3px solid var(--ink); box-shadow: var(--hard); font-size: clamp(30px, 3.6vw, 46px); }
+
+/* Semua kartu */
+.project-card, .approach-card, .skill-card, .education-card, .playground-card, .contact-card, .sidebar-card, .publication-item, .timeline-item > div, .about-story-copy {
+  border: var(--edge); box-shadow: var(--hard);
+  transition: translate .2s ease, box-shadow .2s ease;
+}
+.project-card:hover, .approach-card:hover, .skill-card:hover, .playground-card:hover, a.contact-card:hover, .publication-item:hover { translate: -3px -3px; box-shadow: 8px 8px 0 var(--ink); }
+.about-story-copy { padding: 30px; background: #fffefa; }
+.publication-item { padding: 20px; margin-bottom: 18px; background: #fffefa; }
+.publication-list { border: 0; }
+.timeline-item > div { padding: 16px 18px; background: #fffefa; }
+
+/* Garis warna di atas kartu skill */
+.skill-card { border-top: 7px solid var(--cyan); }
+.skill-card:nth-child(3n+2) { border-top-color: var(--yellow); }
+.skill-card:nth-child(3n) { border-top-color: #ff6b9d; }
+
+/* Tombol dan chip */
+.button { border: var(--edge); box-shadow: 4px 4px 0 var(--ink); }
+.button:hover { translate: -2px -2px; transform: none; box-shadow: 6px 6px 0 var(--ink); }
+.button:active { translate: 3px 3px; box-shadow: 0 0 0 var(--ink); }
+.button-dark { background: var(--cyan); color: var(--ink); }
+.skill-pills span, .project-card-tags span { background: #fff; border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.skill-pills, .project-card-tags { gap: 9px; }
+
+/* Polaroid, foto, dan footer */
+.polaroid, .about-photo-card, .hero-art-card { border: var(--edge); box-shadow: 7px 7px 0 var(--ink); }
+.sticker { border: var(--edge); box-shadow: 3px 3px 0 var(--ink); }
+.cta-strip, .site-footer { border-top: 3px solid var(--ink); }
+
+/* Pembatas bergelombang */
+.page-hero::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14'%3E%3Cpath d='M0 7Q12 0 24 7T48 7' fill='none' stroke='%23171717' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x; }

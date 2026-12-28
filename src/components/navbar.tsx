@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion, MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -28,6 +29,7 @@ export function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
+        <MotionConfig reducedMotion="user">
         <nav
           className="desktop-nav"
           aria-label="Main navigation"
@@ -46,11 +48,13 @@ export function Navbar() {
                   active ? "is-active" : ""
                 }`}
               >
+                {active && <motion.span layoutId="nav-pill" className="nav-pill" />}
                 {item.label}
               </Link>
             );
           })}
         </nav>
+        </MotionConfig>
 
         {/* CONTACT BUTTON */}
         <a

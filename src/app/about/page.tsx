@@ -1,3 +1,4 @@
+import { HeroArt } from "@/components/hero-art";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +12,7 @@ import {
 import { Reveal } from "@/components/reveal";
 import { ParallaxSticker } from "@/components/parallax-sticker";
 import { SectionHeading } from "@/components/section-heading";
+import { TimelineLine } from "@/components/timeline-line";
 import { CtaStrip } from "@/components/cta-strip";
 
 export const metadata: Metadata = { title: "About" };
@@ -21,14 +23,19 @@ const skillGroups = [
   { title: "Mobile Development", items: ["Android Studio", "Android SDK", "MVVM", "Room Database", "Firebase"] },
   { title: "AI & Computer Vision", items: ["YOLOv8", "OpenCV", "InsightFace", "ONNX Runtime"] },
   { title: "Database & Networking", items: ["MySQL", "SQLite", "Firebase Realtime Database", "Cloud Firestore", "MQTT", "ESP-NOW", "VLAN", "Firewall", "VPN"] },
+  { title: "Productivity & Languages", items: ["Microsoft Office", "Google Workspace", "Indonesian (native)", "English (basic)"] },
   { title: "Tools", items: ["Git", "GitHub", "Cisco Packet Tracer", "Arduino IDE", "Trello", "Figma", "Draw.io", "Notion"] },
 ];
 
 const experiences = [
-  { date: "2026 – Present", title: "Expert Staff", place: "BEMP Sistem dan Teknologi Informasi", detail: "Mendampingi pengurus baru, meninjau program kerja, dan memberi masukan untuk Departemen Akademik dan Prestasi." },
-  { date: "2024 – Present", title: "Academic Team Member", place: "Program Studi Sistem dan Teknologi Informasi", detail: "Mendukung pengelolaan data akademik mahasiswa, pembagian PJ mata kuliah, dan koordinasi kelas." },
-  { date: "2026", title: "Academic Completion Team", place: "Program Studi Sistem dan Teknologi Informasi", detail: "Membantu pemetaan alur administrasi Seminar Proposal dan Skripsi serta penyusunan panduan prosedur." },
-  { date: "2025", title: "Facilitator — Group 23", place: "PKMP B-RTE", detail: "Menjadi penghubung antara peserta dan panitia serta mengoordinasikan kelompok beranggotakan 14 peserta." },
+  { date: "Jul 2024 – Sep 2026 (periodic)", title: "Accounting Staff", place: "PT Mandiri Prima Coal", detail: "Printed and validated daily transaction vouchers against receipts and invoices, monitored data in Accurate, and archived the supporting evidence." },
+  { date: "2026 – Present", title: "Expert Staff", place: "BEMP Sistem dan Teknologi Informasi", detail: "Mentoring new members of the Academic and Achievement Department and giving input on work programs." },
+  { date: "2026 – Present", title: "Academic Completion Team", place: "Program Studi Sistem dan Teknologi Informasi", detail: "Coordinating with lecturers to map the Thesis Proposal and Thesis flow and write the procedure guide." },
+  { date: "2024 – Present", title: "Academic Team Member", place: "Program Studi Sistem dan Teknologi Informasi", detail: "Supporting student academic data, course coordinator assignments, and class coordination." },
+  { date: "2025 – 2026", title: "Active Secretary", place: "BEMP Sistem dan Teknologi Informasi", detail: "Managed student achievement data and shared competition, scholarship, and academic opportunities." },
+  { date: "Sep – Nov 2025", title: "Facilitator — Group 23", place: "PKMP B-RTE", detail: "Connected 14 participants with the committee and coordinated group activities." },
+  { date: "Aug – Dec 2025", title: "Event Staff", place: "DEMY 3.0 Design Academy", detail: "Supported a two-day UI/UX workshop: participant guidebook, registration, submissions, evaluation, and group assistance." },
+  { date: "Aug – Sep 2025", title: "Secretary", place: "EXASTI 1.0 Webinar & Paper Competition", detail: "Wrote a 60-page proposal and 35-page accountability report, and handled minutes, attendance, and correspondence." },
 ];
 
 export default function AboutPage() {
@@ -40,40 +47,18 @@ export default function AboutPage() {
         <p className="page-hero-lead">
           A curious student, a systems thinker, and someone who enjoys making ideas work in the real world.
         </p>
+        <HeroArt cards={[
+          { src: "/images/profile/team-collaboration.jpg", caption: "teamwork" },
+          { src: "/images/profile/planning-notes.jpg", caption: "planning" },
+          { src: "/images/profile/coding-workspace.jpg", caption: "the team" },
+        ]} />
         <ParallaxSticker className="about-sticker sticker sticker-pink" speed={28} rotate={-7}>
           NOT JUST<br />A SCREEN<br />PERSON ✳
         </ParallaxSticker>
       </section>
 
       <section className="about-story section-pad">
-        <Reveal className="about-story-label">
-          <span className="eyebrow">01 / THE SHORT STORY</span>
-          <span className="tiny-handwrite">hello there!</span>
-        </Reveal>
-
-        <Reveal className="about-story-copy">
-          <h2>
-            I&apos;m Fiqla — an Information Systems and Technology student who likes connecting the dots.
-          </h2>
-
-          <p>
-            I study at Universitas Negeri Jakarta, where I explore how technology, people, and processes work together.
-            Through academic projects and collaborations, I have worked on web applications, Android development,
-            AI and computer vision integration, IoT prototypes, and networking research.
-          </p>
-
-          <p>
-            I enjoy starting from the problem: understanding what users need, mapping workflows, documenting product
-            requirements, and thinking through how each component should communicate. I use AI-assisted coding tools
-            as part of my development process, while staying responsible for understanding, reviewing, debugging,
-            integrating, and validating the result.
-          </p>
-
-          <p>
-            Outside development, I am involved in academic organizations, research publications, and community
-            training. Those experiences have shaped how I communicate, coordinate, and work with different people.
-          </p>
-
+        <Reveal className="about-story-photos">
           <div className="about-photo-strip" aria-label="Temporary photo gallery">
             <figure className="about-photo-card about-photo-card-portrait">
               <div className="about-photo-frame">
@@ -83,7 +68,6 @@ export default function AboutPage() {
                   fill
                   sizes="(max-width: 680px) 45vw, 220px"
                 />
-                <span className="about-photo-label">REPLACE WITH YOUR PHOTO</span>
               </div>
               <figcaption>the person behind the projects</figcaption>
             </figure>
@@ -112,17 +96,36 @@ export default function AboutPage() {
               <figcaption>building things together</figcaption>
             </figure>
           </div>
+        </Reveal>
 
-          <p className="about-photo-disclaimer">
-            Temporary photos are used for layout preview only. Replace them with your own approved photos before publishing.
+        <Reveal className="about-story-copy">
+          <span className="eyebrow">01 / THE SHORT STORY</span>
+          <h2>
+            I&apos;m Fiqla — an Information Systems and Technology student who likes connecting the dots.
+          </h2>
+
+          <p>
+            I study at Universitas Negeri Jakarta, where I explore how technology, people, and processes work together.
+            Through academic projects and collaborations, I have worked on web applications, Android development,
+            AI and computer vision integration, IoT prototypes, and networking research.
+          </p>
+
+          <p>
+            I enjoy starting from the problem: understanding what users need, mapping workflows, documenting product
+            requirements, and thinking through how each component should communicate. I use AI-assisted coding tools
+            as part of my development process, while staying responsible for understanding, reviewing, debugging,
+            integrating, and validating the result.
+          </p>
+
+          <p>
+            Outside development, I am involved in academic organizations, research publications, and community
+            training. Those experiences have shaped how I communicate, coordinate, and work with different people.
           </p>
 
           <Link href="/case-study" className="text-link">
             See how I put it into practice <ArrowUpRight size={15} />
           </Link>
         </Reveal>
-
-        <div className="about-scribble">curiosity<br />is a tool ↗</div>
       </section>
 
       <section className="education-section section-pad paper-grid">
@@ -168,12 +171,12 @@ export default function AboutPage() {
       <section className="experience-section section-pad paper-grid">
         <Reveal>
           <SectionHeading
-            eyebrow="04 / THINGS I&apos;VE BEEN PART OF"
+            eyebrow="04 / WORK & ACTIVITIES"
             title="A little beyond the screen."
             note="Experiences that shaped the way I collaborate, coordinate, and share knowledge."
           />
         </Reveal>
-        <div className="timeline">
+        <TimelineLine>
           {experiences.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.05} className="timeline-item">
               <span className="timeline-date">{item.date}</span>
@@ -184,7 +187,7 @@ export default function AboutPage() {
               </div>
             </Reveal>
           ))}
-        </div>
+        </TimelineLine>
       </section>
 
       <section className="working-style section-pad">

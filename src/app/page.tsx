@@ -5,6 +5,7 @@ import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { ParallaxSticker } from "@/components/parallax-sticker";
 import { SectionHeading } from "@/components/section-heading";
+import { TechMarquee } from "@/components/tech-marquee";
 import { CtaStrip } from "@/components/cta-strip";
 import { featuredProjects, projects } from "@/data/projects";
 
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <TechMarquee />
 
       <section className="intro-section section-pad">
         <Reveal className="intro-copy">

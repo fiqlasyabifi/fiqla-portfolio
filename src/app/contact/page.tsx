@@ -15,6 +15,7 @@ export default function ContactPage() {
         <h1>Let&apos;s<br /><span>talk.</span></h1>
         <p>Have an opportunity, a project idea, or just want to exchange thoughts about technology? My inbox is open.</p>
         <a href={`mailto:${siteConfig.email}?subject=Hello%20Fiqla`} className="button button-dark contact-email">Say hello <ArrowUpRight size={17} /></a>
+        <a href="/cv/fiqla-syabifi-cv.pdf" download className="button button-outline contact-cv">Download CV</a>
       </Reveal>
       <div className="contact-cards">
         <a href={`mailto:${siteConfig.email}`} className="contact-card"><Mail size={20} /><span>EMAIL</span><strong>{siteConfig.email}</strong><ArrowUpRight size={16} /></a>

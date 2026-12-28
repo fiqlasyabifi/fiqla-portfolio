@@ -1,3 +1,4 @@
+import { HeroArt } from "@/components/hero-art";
 import type { Metadata } from "next";
 import { ArrowUpRight, BookOpen, FileText, Lightbulb } from "lucide-react";
 import { Reveal } from "@/components/reveal";
@@ -20,6 +21,11 @@ export default function PlaygroundPage() {
         <span className="eyebrow">THE SIDE QUESTS / PLAYGROUND</span>
         <h1>Notes, ideas<br /><span>& other things.</span></h1>
         <p className="page-hero-lead">Research, learning materials, experiments, and activities that sit alongside my software projects.</p>
+        <HeroArt cards={[
+          { big: "IoT", caption: "experiments" },
+          { big: "3", caption: "learning materials & docs" },
+          { big: "4", caption: "journal publications" },
+        ]} />
         <ParallaxSticker className="playground-sticker sticker sticker-blue" speed={34} rotate={6}>KEEP<br />EXPLORING ↗</ParallaxSticker>
       </section>
 

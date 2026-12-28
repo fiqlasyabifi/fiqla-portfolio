@@ -10,6 +10,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useRef } from "react";
+import { RoleRotator } from "@/components/role-rotator";
 import { siteConfig } from "@/lib/site";
 
 export function HomeHero() {
@@ -46,7 +47,7 @@ export function HomeHero() {
 
           <div className="hero-kicker sticker sticker-blue">
             <Sparkles size={13} />
-            HELLO, WORLD!
+            <RoleRotator />
           </div>
 
           <span className="hero-hand-note hero-note-right">sweat the details</span>

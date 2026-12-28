@@ -1,0 +1,82 @@
+/* Rapikan hero: kurangi ornamen, tinggi mengikuti isi */
+.mini-label, .hero-scribble, .hero-bottom-scribble, .hero-side-note, .hero-sticker { display: none; }
+@media (min-width: 681px) {
+  .hero-section { height: auto; min-height: min(calc(100svh - 66px), 820px); }
+}
+.hero-tagline-row p { text-align: center; }
+.section-pad { padding-block: clamp(64px, 7vw, 96px); }
+
+/* Teks kecil lebih terbaca */
+.eyebrow, .nav-link, .nav-contact, .button { font-size: 11px; }
+.hero-topline, .project-number, .project-category, .project-period,
+.project-card-tags span, .skill-pills span { font-size: 10px; }
+.about-story-copy p, .detail-block p { font-size: 15px; }
+
+/* Nav: penanda kuning meluncur antar menu */
+.nav-link { isolation: isolate; }
+.nav-link.is-active::before { display: none; }
+.nav-pill { position: absolute; inset: 0; z-index: -1; background: var(--yellow); rotate: -2deg; }
+.role-rotator { display: inline-block; min-width: 18ch; text-align: center; }
+
+/* Hero: urutan masuk */
+.hero-name-frame { animation: name-in .7s cubic-bezier(.2,.8,.2,1) both; }
+.hero-name-frame::after { animation: frame-draw .9s .5s ease both; }
+.hero-tagline-row, .hero-actions { animation: rise .6s .45s ease both; }
+.polaroid-left { animation: drop .7s .6s cubic-bezier(.3,1.4,.5,1) both; }
+.polaroid-right { animation: drop .7s .8s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes name-in { from { opacity: 0; translate: 0 30px; } }
+@keyframes frame-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes rise { from { opacity: 0; translate: 0 16px; } }
+@keyframes drop { from { opacity: 0; translate: 0 -34px; scale: 1.08; } }
+
+/* Pita tech stack */
+.marquee { overflow: hidden; background: var(--ink); color: var(--paper); padding: 16px 0; }
+.marquee-track { display: flex; width: max-content; animation: slide 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { font: 18px var(--font-display), Impact, sans-serif; text-transform: uppercase; white-space: nowrap; }
+.marquee-track span::after { content: "✳"; color: var(--yellow); margin: 0 26px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Timeline terisi saat scroll */
+.timeline { position: relative; }
+.timeline-progress { position: absolute; left: -2px; top: 0; width: 3px; height: 100%; background: #e76f91; transform-origin: top; }
+.timeline-item::before { z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-frame, .hero-name-frame::after, .hero-tagline-row, .hero-actions, .polaroid, .marquee-track { animation: none !important; }
+  .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .marquee-track span:nth-child(n+13) { display: none; }
+}
+
+/* About: foto di kiri, cerita di kanan */
+.about-story { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 6%; align-items: center; }
+.about-story .about-photo-strip { grid-template-columns: 1fr 1fr; gap: 18px; max-width: 480px; margin: 0 auto; }
+.about-story .about-photo-card-portrait { grid-column: 1 / -1; margin: 0; }
+.about-story .about-photo-card-portrait .about-photo-frame { aspect-ratio: 4 / 3; }
+.about-story .about-photo-card-team { grid-column: auto; width: auto; margin: 0; }
+.about-story-copy h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; margin: 12px 0 22px; }
+.about-story-copy p { margin: 0 0 16px; max-width: 62ch; }
+@media (max-width: 900px) {
+  .about-story { display: flex; flex-direction: column-reverse; gap: 36px; }
+}
+
+/* Sisi kanan hero halaman */
+.page-hero { position: relative; min-height: min(calc(100svh - 66px), 640px); }
+.page-hero h1 { font-size: clamp(66px, 9vw, 132px); }
+.hero-art { position: absolute; right: 8%; top: 50%; translate: 0 -50%; width: min(32vw, 440px); aspect-ratio: 1 / 1; }
+.hero-art-card { position: absolute; width: 66%; margin: 0; padding: 10px 10px 12px; background: #fffefa; box-shadow: var(--shadow); transition: transform .45s cubic-bezier(.2,.8,.2,1); animation: drop .7s both; }
+.hero-art-card:nth-child(1) { left: 0; top: 4%; transform: rotate(-8deg); animation-delay: .15s; }
+.hero-art-card:nth-child(2) { right: 0; top: 18%; transform: rotate(7deg); animation-delay: .3s; }
+.hero-art-card:nth-child(3) { left: 14%; bottom: 3%; transform: rotate(-2deg); animation-delay: .45s; }
+.hero-art:hover .hero-art-card:nth-child(1) { transform: translate(-8%, -5%) rotate(-11deg); }
+.hero-art:hover .hero-art-card:nth-child(2) { transform: translate(8%, -3%) rotate(10deg); }
+.hero-art:hover .hero-art-card:nth-child(3) { transform: translateY(7%) rotate(0); }
+.hero-art-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; background: var(--blue); }
+.hero-art-card:nth-child(2) .hero-art-media { background: var(--pink); }
+.hero-art-card:nth-child(3) .hero-art-media { background: var(--yellow); }
+.hero-art-media img { object-fit: cover; }
+.hero-art-media strong { font: 72px var(--font-display), Impact, sans-serif; }
+.hero-art-card figcaption { padding-top: 8px; text-align: center; font: 600 18px var(--font-handwriting), cursive; }
+.page-hero .about-sticker, .page-hero .case-hero-stamp, .page-hero .playground-sticker { right: 4%; bottom: 24px; z-index: 3; }
+@media (max-width: 900px) { .hero-art { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-art-card { animation: none !important; } }

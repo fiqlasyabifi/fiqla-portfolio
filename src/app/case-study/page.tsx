@@ -1,3 +1,4 @@
+import { HeroArt } from "@/components/hero-art";
 import type { Metadata } from "next";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
@@ -13,6 +14,11 @@ export default function CaseStudyPage() {
         <span className="eyebrow">THE PROJECT NOTEBOOK / 01—07</span>
         <h1>Things I&apos;ve<br /><span>worked on.</span></h1>
         <p className="page-hero-lead">Projects across web, mobile, AI, and connected systems. Each one taught me something different about turning ideas into working products.</p>
+        <HeroArt cards={[
+          { src: "/images/projects/smart-traffic-light.svg", caption: "IoT" },
+          { src: "/images/projects/greenlytics.svg", caption: "mobile" },
+          { src: "/images/projects/sipd.svg", caption: "web" },
+        ]} />
         <span className="case-hero-stamp sticker sticker-yellow">SELECTED<br />WORKS ✳</span>
       </section>
       <section className="case-list-section section-pad">
